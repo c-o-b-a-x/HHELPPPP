@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Space Snack Shelf</title>
+
+    <style>
+      .highlight {
+        background: gold;
+
+        border: 2px solid black;
+
+        font-size: 1.5em;
+      }
+
+        .snack {
+        padding: 0.4rem 0.6rem;
+
+        margin: 0.25rem 0;
+
+        list-style: "🛰️ ";
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1 id="pageTitle">Space Snack Shelf</h1>
+
+     
+
+    <div class="toolbar">
+      <button id="featureBtn">Feature First Snack</button>
+
+      <button id="clearBtn">Clear Highlights</button>
+    </div>
+
+     
+
+    <ul id="snackList">
+      <li class="snack">Moon Pie</li>
+
+      <li class="snack">Meteor Chips</li>
+
+      <li class="snack">Comet Gummies</li>
+    </ul>
+
+     
+
+    <form id="snackForm" action="#">
+      <input
+        type="text"
+        id="snackname"
+        name="snackName"
+        placeholder="Snack name"
+        required
+      />
+
+       
+
+      <select name="snackEmoji">
+        <option value="">--Choose Emoji--</option>
+
+        <option value="🍪">Cookie</option>
+
+        <option value="🍫">Chocolate</option>
+
+        <option value="🍩">Donut</option>
+
+        <option value="🍬">Candy</option>
+
+        <option value="🍿">Popcorn</option>
+      </select>
+
+       
+
+      <button type="submit">Add Snack</button>
+
+       
+
+      <label>
+        <input type="checkbox" name="addToTop" />
+
+        Add to top (prepend)
+      </label>
+    </form>
+
+     
+
+    <script>
+      const title = document.getElementById("pageTitle");
+      title.style.color = "darkblue";
+      title.style.letterSpacing = "3px";
+
+      const snack = document.querySelector(".snack");
+
+      const featureButton = document.getElementById("featureBtn");
+      featureButton.addEventListener("click", function () {
+        snack.classList.add("hightlight");
+        snack.style.textTransform = "uppercase";
+        snack.style.backgroundColor = "lightYellow";
+      });
+      const clearButton = document.getElementById("clearBtn");
+      const snacks = document.querySelectorAll(".snack");
+      clearButton.addEventListener("click", function () {
+        snacks[0].classList.remove("highlight");
+        snacks[1].classList.remove("highlight");
+        snacks[2].classList.remove("highlight");
+        snacks[0].style.backgroundColor = "white";
+        snacks[0].style.textTransform = "none";
+      });
+      const snackForm = document.getElementById("snackForm");
+
+      snackForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const fd = new FormData(snackForm);
+        let newname = fd.get("snackName");
+        addtoTop = fd.get("addToTop");
+        console.log(addtoTop);
+        emoji = fd.get("snackEmoji");
+
+        const snacklist = document.getElementById("snackList");
+        if ((addtoTop = "on")) {
+          if (emoji != "null") {
+            snacklist.prepend(emoji, newname);
+          }
+          if ((emoji = "null")) {
+            snacklist.prepend(newname);
+          }
+        } if ((addtoTop = "null")) {
+          if (emoji != "null") {
+            snacklist.append(emoji, newname);
+          }
+          if ((emoji = "null")) {
+            console.log("WORKING");
+             snacklist.append(newname);
+          }
+        }
+      });
+      // Students: Write your JavaScript here.
+
+      // Must use:
+
+      // - getElementById
+
+      // - querySelector
+
+      // - querySelectorAll
+
+      // - classList.add / classList.remove
+
+      // - Adding inline styles
+
+      // - prepend / append
+
+      // - FormData.get to retrieve form values
+    </script>
+  </body>
+</html>
